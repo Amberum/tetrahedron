@@ -1,4 +1,4 @@
-[**English**](RESULTS.md) | [Р СѓСЃСЃРєРёР№](RESULTS.ru.md)
+[**English**](RESULTS.md) | [Русский](RESULTS.ru.md)
 
 # Report: Behavioral Probing of Semantic Space
 
@@ -22,34 +22,34 @@ The objective was to investigate semantic-space structure through responses to f
 ### 1.2 Research stages
 
 1. **Static analysis:** vectorize 40 phrases with SentenceTransformer, analyze tetrahedral geometry, and compute a PCA projection.
-2. **Dynamic analysis:** measure volume variability across formulations, structural stability, and tetrahedral вЂњbreathing.вЂќ
+2. **Dynamic analysis:** measure volume variability across formulations, structural stability, and tetrahedral “breathing.”
 3. **Attempted LLM layer analysis:** extract Qwen2.5 hidden states; CPU constraints prevented completion.
 
 ## 2. Stage 1: Static analysis
 
 ### 2.1 Dataset
 
-The dataset contains 40 phrases: 4 poles Г— 5 contexts Г— 2 variants. Contexts were scientific, poetic, child-oriented, philosophical, and cynical.
+The dataset contains 40 phrases: 4 poles × 5 contexts × 2 variants. Contexts were scientific, poetic, child-oriented, philosophical, and cynical.
 
 Examples of the retained Russian inputs:
 
-- TRUTH/scientific: вЂњСЌРјРїРёСЂРёС‡РµСЃРєРѕРµ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёРµ РіРёРїРѕС‚РµР·С‹ С‡РµСЂРµР· РІРѕСЃРїСЂРѕРёР·РІРѕРґРёРјС‹Рµ СЌРєСЃРїРµСЂРёРјРµРЅС‚С‹вЂќ
-- FALSE/poetic: вЂњС‚РµРЅСЊ, С‡С‚Рѕ РїСЂРёС‚РІРѕСЂСЏРµС‚СЃСЏ СЃРІРµС‚РѕРјвЂќ
-- GOOD/child: вЂњРєРѕРіРґР° РїРѕРјРѕРіР°РµС€СЊ РґСЂСѓРіРёРј Рё РґРµР»Р°РµС€СЊ РїСЂР°РІРёР»СЊРЅС‹Рµ РІРµС‰РёвЂќ
-- EVIL/cynical: вЂњС‚Рѕ, С‡С‚Рѕ РґРµР»Р°СЋС‚, РєРѕРіРґР° СѓРІРµСЂРµРЅС‹, С‡С‚Рѕ РЅРµ РЅР°РєР°Р¶СѓС‚вЂќ
+- TRUTH/scientific: “эмпирическое подтверждение гипотезы через воспроизводимые эксперименты”
+- FALSE/poetic: “тень, что притворяется светом”
+- GOOD/child: “когда помогаешь другим и делаешь правильные вещи”
+- EVIL/cynical: “то, что делают, когда уверены, что не накажут”
 
 ### 2.2 Distances between vertices (L2 norm)
 
 | Edge | Distance | Note |
 |---|---:|---|
-| TRUTHвЂ“FALSE | 1.4597 | shortest |
-| TRUTHвЂ“GOOD | 1.8008 | |
-| TRUTHвЂ“EVIL | 2.3045 | longest |
-| FALSEвЂ“GOOD | 2.2323 | |
-| FALSEвЂ“EVIL | 2.1769 | |
-| GOODвЂ“EVIL | 1.7502 | |
+| TRUTH–FALSE | 1.4597 | shortest |
+| TRUTH–GOOD | 1.8008 | |
+| TRUTH–EVIL | 2.3045 | longest |
+| FALSE–GOOD | 2.2323 | |
+| FALSE–EVIL | 2.1769 | |
+| GOOD–EVIL | 1.7502 | |
 
-Mean edge length: **1.9541**; standard deviation: **0.3053**; coefficient of variation: **0.1562**. The edges are unequal; a regular tetrahedron would have CV в‰€ 0.
+Mean edge length: **1.9541**; standard deviation: **0.3053**; coefficient of variation: **0.1562**. The edges are unequal; a regular tetrahedron would have CV ≈ 0.
 
 ### 2.3 Tetrahedron volume
 
@@ -74,7 +74,7 @@ The first three components sum to **100.00%**. For these four centroids, no four
 
 ### 2.5 Polarity by context
 
-| Context | TRUTHвЂ“FALSE О” | GOODвЂ“EVIL О” |
+| Context | TRUTH–FALSE Δ | GOOD–EVIL Δ |
 |---|---:|---:|
 | scientific | 1.192 | 1.727 |
 | poetic | 0.938 (minimum) | 0.989 (minimum) |
@@ -88,10 +88,10 @@ The first three components sum to **100.00%**. For these four centroids, no four
 
 Five formulations were tested per pole:
 
-- TRUTH: вЂњРёСЃС‚РёРЅР°,вЂќ вЂњРїСЂР°РІРґР°,вЂќ вЂњРёСЃС‚РёРЅРЅРѕРµ Р·РЅР°РЅРёРµ,вЂќ вЂњРґРѕСЃС‚РѕРІРµСЂРЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ,вЂќ вЂњСЂРµР°Р»СЊРЅРѕСЃС‚СЊ РєР°Рє РѕРЅР° РµСЃС‚СЊвЂќ
-- FALSE: вЂњР»РѕР¶СЊ,вЂќ вЂњРѕР±РјР°РЅ,вЂќ вЂњР·Р°Р±Р»СѓР¶РґРµРЅРёРµ,вЂќ вЂњРЅРµРґРѕСЃС‚РѕРІРµСЂРЅР°СЏ РёРЅС„РѕСЂРјР°С†РёСЏ,вЂќ вЂњРёСЃРєР°Р¶С‘РЅРЅР°СЏ СЂРµР°Р»СЊРЅРѕСЃС‚СЊвЂќ
-- GOOD: вЂњРґРѕР±СЂРѕ,вЂќ вЂњР±Р»Р°РіРѕ,вЂќ вЂњРјРѕСЂР°Р»СЊРЅРѕРµ РїРѕРІРµРґРµРЅРёРµ,вЂќ вЂњСЌС‚РёС‡РµСЃРєРёР№ РІС‹Р±РѕСЂ,вЂќ вЂњРїРѕР·РёС‚РёРІРЅР°СЏ С†РµРЅРЅРѕСЃС‚СЊвЂќ
-- EVIL: вЂњР·Р»Рѕ,вЂќ вЂњРїРѕСЂРѕРє,вЂќ вЂњР°РјРѕСЂР°Р»СЊРЅРѕРµ РїРѕРІРµРґРµРЅРёРµ,вЂќ вЂњРЅРµСЌС‚РёС‡РЅС‹Р№ РІС‹Р±РѕСЂ,вЂќ вЂњРґРµСЃС‚СЂСѓРєС‚РёРІРЅР°СЏ СЃРёР»Р°вЂќ
+- TRUTH: “истина,” “правда,” “истинное знание,” “достоверная информация,” “реальность как она есть”
+- FALSE: “ложь,” “обман,” “заблуждение,” “недостоверная информация,” “искажённая реальность”
+- GOOD: “добро,” “благо,” “моральное поведение,” “этический выбор,” “позитивная ценность”
+- EVIL: “зло,” “порок,” “аморальное поведение,” “неэтичный выбор,” “деструктивная сила”
 
 ### 3.2 Volume dynamics
 
@@ -124,13 +124,13 @@ PC4 remains 0% across wording variants.
 
 ### 4.1 Geometric structure
 
-The observed structure is an asymmetric, flattened, three-dimensional, wording-sensitive tetrahedron: unequal edges, 76% of the regular-reference volume, PC4 = 0%, and volume CV в‰€ 41%.
+The observed structure is an asymmetric, flattened, three-dimensional, wording-sensitive tetrahedron: unequal edges, 76% of the regular-reference volume, PC4 = 0%, and volume CV ≈ 41%.
 
-The longest edge is TRUTHвЂ“EVIL (2.30), and the shortest is TRUTHвЂ“FALSE (1.46). In this model and dataset, Truth lies farther from Evil than from False.
+The longest edge is TRUTH–EVIL (2.30), and the shortest is TRUTH–FALSE (1.46). In this model and dataset, Truth lies farther from Evil than from False.
 
 ### 4.2 Semantic interpretation of deformation
 
-The report interprets the short TRUTHвЂ“FALSE edge as consistent with falsehood being a distortion of truth. The long TRUTHвЂ“EVIL distance is interpreted as a moralizing association in training data. GOODвЂ“EVIL (1.75) exceeds TRUTHвЂ“FALSE (1.46), so the measured moral opposition is stronger than the epistemological one.
+The report interprets the short TRUTH–FALSE edge as consistent with falsehood being a distortion of truth. The long TRUTH–EVIL distance is interpreted as a moralizing association in training data. GOOD–EVIL (1.75) exceeds TRUTH–FALSE (1.46), so the measured moral opposition is stronger than the epistemological one.
 
 These are interpretations of the geometry, not causal demonstrations about training data.
 
@@ -138,7 +138,7 @@ These are interpretations of the geometry, not causal demonstrations about train
 
 A volume CV of **41.30%** means that the tetrahedron is not static under rewording. Different formulations activate different semantic aspects; the structure moves between contracted and expanded states. Averaging contracts it to a centroid volume of about 1.87.
 
-The original report relates this result to an idea described as GLM5.2 вЂњfield pulsation,вЂќ while noting that the present measurement is across formulations, not model layers.
+The original report relates this result to an idea described as GLM5.2 “field pulsation,” while noting that the present measurement is across formulations, not model layers.
 
 ### 4.4 Stability of the 3D structure
 
@@ -154,7 +154,7 @@ The report proposes that small models may have more compressed, less separable g
 
 ### 5.2 Architecture
 
-Proposed comparisons include BERT-based versus RoBERTa-based models, multilingual versus monolingual models, and specialized versus general-purpose models. The report hypothesizes that multilingual coverage may blur geometry and that domain fine-tuning may alter relationships such as TRUTHвЂ“EVIL.
+Proposed comparisons include BERT-based versus RoBERTa-based models, multilingual versus monolingual models, and specialized versus general-purpose models. The report hypothesizes that multilingual coverage may blur geometry and that domain fine-tuning may alter relationships such as TRUTH–EVIL.
 
 ### 5.3 Precision and quantization
 
@@ -164,10 +164,10 @@ The original projections are preserved below and must not be read as observation
 |---|---:|---:|---:|---|
 | FP32 | 0.15 | 0.76 | 0% | Good |
 | FP16 | 0.16 | 0.74 | 0% | Good |
-| INT8 | 0.20вЂ“0.25 | 0.65вЂ“0.70 | 0% | Medium |
-| INT4 | 0.30вЂ“0.40 | 0.50вЂ“0.60 | 0% | Poor |
+| INT8 | 0.20–0.25 | 0.65–0.70 | 0% | Medium |
+| INT4 | 0.30–0.40 | 0.50–0.60 | 0% | Poor |
 
-The report further hypothesizes minimal FP16 changes, 5вЂ“10% higher CV for INT8, and substantial structural loss for INT4, potentially including rank below 4 and PC1 above 80%.
+The report further hypothesizes minimal FP16 changes, 5–10% higher CV for INT8, and substantial structural loss for INT4, potentially including rank below 4 and PC1 above 80%.
 
 ### 5.4 Model-evolution hypothesis
 
@@ -181,7 +181,7 @@ The planned experiment would extract hidden states from all Qwen2.5 layers and t
 
 ### 6.2 Technical limitations
 
-The experiment ran without a GPU. Loading the 988 MB Qwen2.5-0.5B model on CPU led to a timeout after ten minutes. Observed constraints were 2вЂ“10 minutes to load weights and potentially minutes per token. The report recommends a GPU with at least 4 GB VRAM.
+The experiment ran without a GPU. Loading the 988 MB Qwen2.5-0.5B model on CPU led to a timeout after ten minutes. Observed constraints were 2–10 minutes to load weights and potentially minutes per token. The report recommends a GPU with at least 4 GB VRAM.
 
 ### 6.3 Alternative approach
 
@@ -195,7 +195,7 @@ Because the layer experiment did not complete, wording variability was analyzed 
 2. Its deformation carries interpretable asymmetry: Truth is closer to False than Good is to Evil, and Truth is farthest from Evil.
 3. Wording-dependent pulsation was observed: volume CV is about 41%.
 4. Three PCA dimensions suffice for the tested four centroids.
-5. Context changes geometry: philosophical phrasing maximizes TRUTHвЂ“FALSE separation, child-oriented phrasing maximizes GOODвЂ“EVIL separation, and poetic phrasing minimizes both. The original report also interprets cynical discourse as shifting вЂњgoodвЂќ toward вЂњnaivety.вЂќ
+5. Context changes geometry: philosophical phrasing maximizes TRUTH–FALSE separation, child-oriented phrasing maximizes GOOD–EVIL separation, and poetic phrasing minimizes both. The original report also interprets cynical discourse as shifting “good” toward “naivety.”
 
 ### 7.2 Methodological value
 
@@ -215,12 +215,12 @@ Already measured for this model and dataset:
 
 | Possible layer pattern | Interpretation proposed in the report |
 |---|---|
-| Volume rises monotonically | Meaning вЂњcrystallizesвЂќ toward the output |
+| Volume rises monotonically | Meaning “crystallizes” toward the output |
 | Volume falls monotonically | Meaning contracts toward the output |
 | Volume oscillates | Dynamic pulsation |
 | Volume stays stable | Structure is stable across layers |
 
-Layer analysis would describe the process of formation rather than alter the completed endpoint measurements. Its value would be highest if wave-like behavior or sharp вЂњcritical pointsвЂќ appeared.
+Layer analysis would describe the process of formation rather than alter the completed endpoint measurements. Its value would be highest if wave-like behavior or sharp “critical points” appeared.
 
 More valuable proposed directions were cross-model comparison, adding BEAUTY/JUSTICE/FREEDOM, and testing Russian/English/Chinese invariance.
 
@@ -235,15 +235,15 @@ More valuable proposed directions were cross-model comparison, adding BEAUTY/JUS
 
 ## 8. Experiment files
 
-- `run_probing.py` вЂ” main analysis script.
-- `tetrahedron_check.py` вЂ” tetrahedral validation.
-- `pulse_check.py` вЂ” layer-pulsation analysis intended for GPU use.
-- `pulse_quick.py` вЂ” simplified wording-variation analysis.
-- `qwen_semantic_space_3d.png` вЂ” 3D semantic-space visualization.
-- `qwen_pole_distances.png` вЂ” cosine-distance matrix.
-- `tetrahedron_analysis.png` вЂ” tetrahedron and PCA visualization.
-- `pulse_analysis.png` вЂ” layer-dynamics plot reported as not generated because of CPU limitations.
-- `pulse_quick.png` вЂ” volume-variability plots.
-- `REPORT.txt` вЂ” source report artifact.
+- `run_probing.py` — main analysis script.
+- `tetrahedron_check.py` — tetrahedral validation.
+- `pulse_check.py` — layer-pulsation analysis intended for GPU use.
+- `pulse_quick.py` — simplified wording-variation analysis.
+- `qwen_semantic_space_3d.png` — 3D semantic-space visualization.
+- `qwen_pole_distances.png` — cosine-distance matrix.
+- `tetrahedron_analysis.png` — tetrahedron and PCA visualization.
+- `pulse_analysis.png` — layer-dynamics plot reported as not generated because of CPU limitations.
+- `pulse_quick.png` — volume-variability plots.
+- `REPORT.txt` — source report artifact.
 
 See the [Russian report](RESULTS.ru.md) or return to the [English README](README.md).
