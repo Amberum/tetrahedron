@@ -65,7 +65,7 @@ python pulse_check.py
 ```bibtex
 @misc{semantic_tetrahedron_2026,
   title        = {Behavioral Probing of Semantic Space: The Tetrahedron of Polarities},
-  author       = {Amberum.Space},
+  author       = Iurie Smochina {Amberum.Space},
   year         = {2026},
   howpublished = {\url{https://github.com/Amberum/tetrahedron}}
 }
